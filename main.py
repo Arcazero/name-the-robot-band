@@ -3,15 +3,25 @@
 
 Writes one funny name for a band made of robots, plus a few words
 on the band's hit song, to /output/entry.txt (1-200 characters, UTF-8).
-
-The band: The Roombas. The hit single: "Bump Into You" -- a love song
-to every chair leg in the house. A Roomba's whole love life is bumping
-into furniture, so the song writes itself.
 """
 
 import os
 
-ENTRY = "The Roombas \u2014 hit single 'Bump Into You', a love song to every chair leg in the house."
+# The joke, in pieces: a robot vacuum band needs a name that is both
+# the appliance (Roomba) and a band pun (the Roombas), and its hit
+# single has to be about what a Roomba actually does all day -- bump
+# into furniture. "Bump Into You" turns that bumping into a love song
+# to the chair legs it keeps hitting.
+BAND = "The Roombas"
+SONG = "'Bump Into You'"
+TAGLINE = "a love song to every chair leg in the house."
+
+ENTRY = f"{BAND} \u2014 hit single {SONG}, {TAGLINE}"
+
+# Guard: the entry must be a short, valid UTF-8 line. Fail loudly
+# rather than writing something out of spec.
+assert 1 <= len(ENTRY) <= 200, f"entry length {len(ENTRY)} outside 1-200 chars"
+ENTRY.encode("utf-8")
 
 
 def main() -> None:
